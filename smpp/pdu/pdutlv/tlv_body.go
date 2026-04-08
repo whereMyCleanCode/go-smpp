@@ -14,11 +14,11 @@ type Body interface {
 	Raw() interface{}
 	String() string
 	Bytes() []byte
-	SerializeTo(w io.Writer) error
+	SerializeToBytes(w io.Writer) error
 }
 
 // NewTLV parses the given binary data and returns a Data object,
 // or nil if the field Name is unknown.
 func NewTLV(tag Tag, value []byte) Body {
-	return &Field{ Tag: tag, Data: value }
+	return &Field{Tag: tag, Data: value}
 }

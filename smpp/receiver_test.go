@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fiorix/go-smpp/smpp/pdu"
-	"github.com/fiorix/go-smpp/smpp/smpptest"
+	"github.com/whereMyCleanCode/go-smpp/v2/smpp/pdu"
+	"github.com/whereMyCleanCode/go-smpp/v2/smpp/smpptest"
 )
 
 func TestReceiver(t *testing.T) {

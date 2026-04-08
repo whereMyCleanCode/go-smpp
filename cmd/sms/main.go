@@ -19,9 +19,9 @@ import (
 
 	"github.com/urfave/cli"
 
-	"github.com/fiorix/go-smpp/smpp"
-	"github.com/fiorix/go-smpp/smpp/pdu/pdufield"
-	"github.com/fiorix/go-smpp/smpp/pdu/pdutext"
+	"github.com/whereMyCleanCode/go-smpp/v2/smpp"
+	"github.com/whereMyCleanCode/go-smpp/v2/smpp/pdu/pdufield"
+	"github.com/whereMyCleanCode/go-smpp/v2/smpp/pdu/pdutext"
 )
 
 // Version of smppcli.
@@ -65,7 +65,9 @@ func main() {
 		cmdShortMessage,
 		cmdQueryMessage,
 	}
-	app.Run(os.Args)
+	if runErr := app.Run(os.Args); runErr != nil {
+		fmt.Println(runErr)
+	}
 }
 
 var cmdShortMessage = cli.Command{

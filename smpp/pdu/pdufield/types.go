@@ -78,7 +78,7 @@ func (f *Fixed) Bytes() []byte {
 }
 
 // SerializeTo implements the Data interface.
-func (f *Fixed) SerializeTo(w io.Writer) error {
+func (f *Fixed) SerializeToBytes(w io.Writer) error {
 	_, err := w.Write(f.Bytes())
 	return err
 }
@@ -115,7 +115,7 @@ func (v *Variable) Bytes() []byte {
 }
 
 // SerializeTo implements the Data interface.
-func (v *Variable) SerializeTo(w io.Writer) error {
+func (v *Variable) SerializeToBytes(w io.Writer) error {
 	_, err := w.Write(v.Bytes())
 	return err
 }
@@ -146,7 +146,7 @@ func (sm *SM) Bytes() []byte {
 }
 
 // SerializeTo implements the Data interface.
-func (sm *SM) SerializeTo(w io.Writer) error {
+func (sm *SM) SerializeToBytes(w io.Writer) error {
 	_, err := w.Write(sm.Bytes())
 	return err
 }
@@ -196,7 +196,7 @@ func (ds *DestSme) Bytes() []byte {
 }
 
 // SerializeTo implements the Data interface.
-func (ds *DestSme) SerializeTo(w io.Writer) error {
+func (ds *DestSme) SerializeToBytes(w io.Writer) error {
 	_, err := w.Write(ds.Bytes())
 	return err
 }
@@ -239,7 +239,7 @@ func (dsl *DestSmeList) Bytes() []byte {
 }
 
 // SerializeTo implements the Data interface.
-func (dsl *DestSmeList) SerializeTo(w io.Writer) error {
+func (dsl *DestSmeList) SerializeToBytes(w io.Writer) error {
 	_, err := w.Write(dsl.Bytes())
 	return err
 }
@@ -278,7 +278,7 @@ func (us *UnSme) Bytes() []byte {
 }
 
 // SerializeTo implements the Data interface.
-func (us *UnSme) SerializeTo(w io.Writer) error {
+func (us *UnSme) SerializeToBytes(w io.Writer) error {
 	_, err := w.Write(us.Bytes())
 	return err
 }
@@ -321,7 +321,7 @@ func (usl *UnSmeList) Bytes() []byte {
 }
 
 // SerializeTo implements the Data interface.
-func (usl *UnSmeList) SerializeTo(w io.Writer) error {
+func (usl *UnSmeList) SerializeToBytes(w io.Writer) error {
 	_, err := w.Write(usl.Bytes())
 	return err
 }
@@ -358,7 +358,7 @@ func (udh *UDH) Bytes() []byte {
 }
 
 // SerializeTo implements the Data interface.
-func (udh *UDH) SerializeTo(w io.Writer) error {
+func (udh *UDH) SerializeToBytes(w io.Writer) error {
 	_, err := w.Write(udh.Bytes())
 	return err
 }
@@ -401,7 +401,7 @@ func (udhl *UDHList) Bytes() []byte {
 }
 
 // SerializeTo implements the Data interface.
-func (udhl *UDHList) SerializeTo(w io.Writer) error {
+func (udhl *UDHList) SerializeToBytes(w io.Writer) error {
 	_, err := w.Write(udhl.Bytes())
 	return err
 }

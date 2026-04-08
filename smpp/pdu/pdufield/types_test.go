@@ -27,7 +27,7 @@ func TestFixed(t *testing.T) {
 		t.Fatalf("unexpected bytes: want %q, have %q", wb, v)
 	}
 	var b bytes.Buffer
-	if err := f.SerializeTo(&b); err != nil {
+	if err := f.SerializeToBytes(&b); err != nil {
 		t.Fatalf("serialization failed: %s", err)
 	}
 	if v := b.Bytes(); !bytes.Equal(wb, v) {
@@ -53,7 +53,7 @@ func TestVariable(t *testing.T) {
 		t.Fatalf("unexpected bytes: want %q, have %q", want, v)
 	}
 	var b bytes.Buffer
-	if err := f.SerializeTo(&b); err != nil {
+	if err := f.SerializeToBytes(&b); err != nil {
 		t.Fatalf("serialization failed: %s", err)
 	}
 	if v := b.Bytes(); !bytes.Equal(want, v) {
@@ -77,7 +77,7 @@ func TestSM(t *testing.T) {
 		t.Fatalf("unexpected bytes: want %q, have %q", want, v)
 	}
 	var b bytes.Buffer
-	if err := f.SerializeTo(&b); err != nil {
+	if err := f.SerializeToBytes(&b); err != nil {
 		t.Fatalf("serialization failed: %s", err)
 	}
 	if v := b.Bytes(); !bytes.Equal(want, v) {
@@ -114,7 +114,7 @@ func TestDestSme(t *testing.T) {
 		t.Fatalf("unexpected bytes: want %q, have %q", want, v)
 	}
 	var b bytes.Buffer
-	if err := f.SerializeTo(&b); err != nil {
+	if err := f.SerializeToBytes(&b); err != nil {
 		t.Fatalf("serialization failed: %s", err)
 	}
 	if v := b.Bytes(); !bytes.Equal(want, v) {
@@ -151,7 +151,7 @@ func TestDestSmeList(t *testing.T) {
 		t.Fatalf("unexpected bytes: want %q, have %q", bytesRep, v)
 	}
 	var b bytes.Buffer
-	if err := f.SerializeTo(&b); err != nil {
+	if err := f.SerializeToBytes(&b); err != nil {
 		t.Fatalf("serialization failed: %s", err)
 	}
 	if v := b.Bytes(); !bytes.Equal(bytesRep, v) {
@@ -190,7 +190,7 @@ func TestUnSme(t *testing.T) {
 		t.Fatalf("unexpected bytes: want %q, have %q", want, v)
 	}
 	var b bytes.Buffer
-	if err := f.SerializeTo(&b); err != nil {
+	if err := f.SerializeToBytes(&b); err != nil {
 		t.Fatalf("serialization failed: %s", err)
 	}
 	if v := b.Bytes(); !bytes.Equal(want, v) {
@@ -228,7 +228,7 @@ func TestUnSmeList(t *testing.T) {
 		t.Fatalf("unexpected bytes: want %q, have %q", bytesRep, v)
 	}
 	var b bytes.Buffer
-	if err := f.SerializeTo(&b); err != nil {
+	if err := f.SerializeToBytes(&b); err != nil {
 		t.Fatalf("serialization failed: %s", err)
 	}
 	if v := b.Bytes(); !bytes.Equal(bytesRep, v) {

@@ -106,7 +106,7 @@ func (t *Field) Bytes() []byte {
 }
 
 // SerializeTo implements the Data interface.
-func (t *Field) SerializeTo(w io.Writer) error {
+func (t *Field) SerializeToBytes(w io.Writer) error {
 	b := make([]byte, len(t.Data)+4)
 	binary.BigEndian.PutUint16(b[0:2], uint16(t.Tag))
 	binary.BigEndian.PutUint16(b[2:4], uint16(len(t.Data)))

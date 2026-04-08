@@ -10,7 +10,7 @@ import (
 	"io"
 	"net"
 
-	"github.com/fiorix/go-smpp/smpp/pdu"
+	"github.com/whereMyCleanCode/go-smpp/v2/smpp/pdu"
 )
 
 // Conn implements a server side connection.

@@ -10,8 +10,8 @@ import (
 	"io"
 	"sync/atomic"
 
-	"github.com/fiorix/go-smpp/smpp/pdu/pdufield"
-	"github.com/fiorix/go-smpp/smpp/pdu/pdutlv"
+	"github.com/whereMyCleanCode/go-smpp/v2/smpp/pdu/pdufield"
+	"github.com/whereMyCleanCode/go-smpp/v2/smpp/pdu/pdutlv"
 )
 
 var nextSeq uint32
@@ -84,12 +84,12 @@ func (pdu *codec) SerializeTo(w io.Writer) error {
 			pdu.f.Set(k, nil)
 			f = pdu.f[k]
 		}
-		if err := f.SerializeTo(&b); err != nil {
+		if err := f.SerializeToBytes(&b); err != nil {
 			return err
 		}
 	}
 	for _, f := range pdu.TLVFields() {
-		if err := f.SerializeTo(&b); err != nil {
+		if err := f.SerializeToBytes(&b); err != nil {
 			return err
 		}
 	}

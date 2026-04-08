@@ -1,14 +1,14 @@
 package pdutlv
 
 import (
-	"testing"
 	"bytes"
+	"testing"
 )
 
 func TestDecodeTLV(t *testing.T) {
 	f := NewTLV(TagDestAddrSubunit, []byte("hello"))
 	var b bytes.Buffer
-	if err := f.SerializeTo(&b); err != nil {
+	if err := f.SerializeToBytes(&b); err != nil {
 		t.Fatalf("serialization failed: %s", err)
 	}
 	m, err := DecodeTLV(&b)
@@ -31,7 +31,7 @@ func TestDecodeTLV(t *testing.T) {
 
 func TestDecodeTLV_Error(t *testing.T) {
 	want := []byte("hello")
-	b := bytes.NewBuffer([]byte{ 0x00, 0x05, 0x00, 0x08 })
+	b := bytes.NewBuffer([]byte{0x00, 0x05, 0x00, 0x08})
 	b.Write(want)
 
 	m, err := DecodeTLV(b)

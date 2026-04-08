@@ -12,7 +12,7 @@ type Body interface {
 	Raw() interface{}
 	String() string
 	Bytes() []byte
-	SerializeTo(w io.Writer) error
+	SerializeToBytes(w io.Writer) error
 }
 
 // New parses the given binary data and returns a Data object,
